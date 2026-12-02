@@ -8,6 +8,9 @@ Security = round(0.5 × exposure + 0.5 × hygiene)
 
 When no practice applies (a private upload read for keys only), Security is the exposure alone.
 
+This number is the free check. Until a Pro account has read the project or the token, the card shows half of it and
+reads FREE CHECK; once a Pro read has finished, it shows in full (see [The Pro check](score.md#the-pro-check)).
+
 ## Exposure
 
 Exposure starts at 100. Each open confirmed finding takes points by its severity:
@@ -87,6 +90,7 @@ While a critical finding is open, Security stays at 25 or less. While a high fin
 | CLEAN | 85 and up: nothing serious is open and most practices are verified |
 | MINOR | 60 to 84: small findings or missing practices remain |
 | BASIC | Under 60 with nothing serious open: few practices could be verified |
+| FREE CHECK | In place of CLEAN, MINOR or BASIC until a Pro account has read the project: the free check counts at half |
 
 The first row that matches wins.
 

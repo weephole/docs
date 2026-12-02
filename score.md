@@ -22,6 +22,13 @@ A website read without any of its code (no public repository, and no private rep
 Repo history as 0 at its weight, with "No public repository" as the reason. It counts in the mean only, never as the
 weakest part.
 
+## The Pro check
+
+Security counts two checks: the free check and a Pro check. Until a Pro account has read the project or the token,
+Security shows half of the free check's number and reads FREE CHECK, so a free check of 90 shows as 45, and the
+Weephole score is computed with 45. Once a read a Pro account asked for has finished, Security counts in full on every
+read of that project or token after it. The card and the token page show the free check's number beside the half.
+
 ## Words
 
 | Word | Score |
@@ -71,5 +78,5 @@ was found, or nothing came back), and it can be read again at once.
 
 ## Each part
 
-[Security](security.md) is half exposure and half hygiene. [Reality, Repo history, the Builder check, Holders and Site
+[Security](security.md) is half exposure and half hygiene, counted in full once a Pro account has read the project. [Reality, Repo history, the Builder check, Holders and Site
 health](parts.md) each have their own scale and words.
