@@ -11,13 +11,14 @@ card is reached.
 | [Security](security.md) | Exposure and hygiene, deductions by severity, every practice and its points |
 | [The other parts](parts.md) | Reality, Repo history, Builder check, Holders and Site health |
 | [Reading a card](cards.md) | The public card, the owner report, held cards, badges and share images |
-| [Pricing](pricing.md) | Free scans and Weephole Pro |
-| [Contracts](contracts.md) | The pass and the registry on Robinhood Chain, and how to check them |
+| [Pricing](pricing.md) | Free scans, Weephole Pro and the Review packages |
+| [Reviews](reviews.md) · Coming soon | What a Token, Project or Protocol Review reads, how its scope is counted, and what the buyer gets |
+| [Contracts](contracts.md) | The registry and the first pass on Robinhood Chain, the pass, the Review contract and the HYPE/USD feed on Elysium, and how to check them |
 
 The app is at [weephole.run](https://weephole.run), the public API at `https://weephole.run/v1`
-([reference](https://github.com/weephole/api)), and the contracts on Robinhood Chain (chain ID 4663). Cards are scored
-with the rules of 28 November 2026; a score can change after a new read when the project changed, or when these rules
-did.
+([reference](https://github.com/weephole/api)), and the contracts on Robinhood Chain (chain ID 4663) and Elysium (chain
+ID 99901). Cards are scored with the rules of 28 November 2026; a score can change after a new read when the project
+changed, or when these rules did.
 
 ## License
 

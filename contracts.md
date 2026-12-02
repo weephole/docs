@@ -1,25 +1,66 @@
 # Contracts
 
-Weephole's contracts live on Robinhood Chain (chain ID 4663). Their sources, tests and a byte-for-byte rebuild of each
+Weephole's contracts live on Robinhood Chain (chain ID 4663) and Elysium (chain ID 99901). Robinhood Chain holds the
+registry of released scans and the first Pro pass, paid in ETH. Elysium holds the Pro pass paid in HYPE, the contract
+that takes Review payments, and the HYPE/USD feed both read. Their sources, tests and a byte-for-byte rebuild of each
 deployment are in [weephole/contracts](https://github.com/weephole/contracts).
+
+## Robinhood Chain
 
 | Contract | Address | What it does |
 | :--- | :--- | :--- |
 | WeepholePass | [`0xd67857cd2f52114820B7B49966032785320134e3`](https://robinhoodchain.blockscout.com/address/0xd67857cd2f52114820B7B49966032785320134e3) | Sells Weephole Pro in 30 day passes, priced in USD and paid in ETH at the Chainlink ETH/USD rate |
 | WeepholeRegistry | [`0xf316597654286C39dC880270360bBd20710c7976`](https://robinhoodchain.blockscout.com/address/0xf316597654286C39dC880270360bBd20710c7976) | Records released scans of verified projects |
 
+## Elysium
+
+| Contract | Address | What it does |
+| :--- | :--- | :--- |
+| WeepholePass | [`0x23076B109fB4657B2023805ac77D3c09C2936526`](https://elysium.kinetiq.xyz/address/0x23076B109fB4657B2023805ac77D3c09C2936526) | Sells Weephole Pro in 30 day passes, priced in USD and paid in HYPE at the rate of WeepholeFeed |
+| WeepholeReview | [`0xb2B96dEEb0C406A9c4d2ac79841DC81FAf2914E3`](https://elysium.kinetiq.xyz/address/0xb2B96dEEb0C406A9c4d2ac79841DC81FAf2914E3) | Takes the payment of a Review order, priced in USD per package and paid in HYPE at the rate of WeepholeFeed |
+| WeepholeFeed | [`0xd67857cd2f52114820B7B49966032785320134e3`](https://elysium.kinetiq.xyz/address/0xd67857cd2f52114820B7B49966032785320134e3) | The HYPE/USD price the pass and WeepholeReview read |
+
+Payments on both chains go to the same treasury, `0xFD55BEE222b01A1bf3De761973f730561a01730C`
+([Robinhood Chain](https://robinhoodchain.blockscout.com/address/0xFD55BEE222b01A1bf3De761973f730561a01730C),
+[Elysium](https://elysium.kinetiq.xyz/address/0xFD55BEE222b01A1bf3De761973f730561a01730C)).
+
 ## WeepholePass
 
+The same contract, built from the same source, on both chains.
+
 - `priceUsd8()` is the price of one pass in USD with 8 decimals: `1500000000` is $15.
-- `quote(periods)` is the ETH cost of `periods` passes now, in wei, rounded up.
+- `quote(periods)` is the cost of `periods` passes now, in wei of the chain's coin (ETH on Robinhood Chain, HYPE on
+  Elysium), rounded up.
 - `buy(beneficiary, periods, maxWei)` pays for `periods` passes (1 to 12) for `beneficiary`. It reverts when the cost
   passed `maxWei`, sends the cost to the treasury and returns the rest in the same call.
-- `expiry(account)` and `isPro(account)` give an account's Pro time.
+- `expiry(account)` and `isPro(account)` give an account's Pro time on that chain. Weephole counts the later of the
+  two.
 
-The ETH/USD feed is Chainlink's on Robinhood Chain,
+On Robinhood Chain the pass reads Chainlink's ETH/USD feed,
 [`0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9`](https://robinhoodchain.blockscout.com/address/0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9).
-Payments go to the treasury
-[`0xFD55BEE222b01A1bf3De761973f730561a01730C`](https://robinhoodchain.blockscout.com/address/0xFD55BEE222b01A1bf3De761973f730561a01730C).
+On Elysium it reads WeepholeFeed.
+
+## WeepholeReview
+
+Takes one payment per Review order. Package `1` is Token Review ($49), `2` Project Review ($149) and `3` Protocol
+Review ($399).
+
+- `priceUsd8(packageId)` is the package's price in USD with 8 decimals.
+- `quote(packageId)` is its cost in HYPE now, in wei, rounded up.
+- `pay(orderId, packageId, maxWei)` pays an order once. `orderId` is the id Weephole gives the order. It reverts when
+  the cost passed `maxWei` or the order is already paid, sends the cost to the treasury and returns the rest in the
+  same call, so the contract holds no HYPE.
+- `paymentOf(orderId)` returns the payer, the package, the time, the HYPE paid and the USD price of an order's payment.
+  Weephole reads it to start the review.
+
+Every payment emits `ReviewPaid(orderId, payer, packageId, costWei, priceUsd8, usdPrice)`.
+
+## WeepholeFeed
+
+The HYPE/USD price on Elysium, with 8 decimals, answered by `latestRoundData()` in the shape of a Chainlink feed. Its
+keeper, [`0x4E0fd8E14403b573270B36e5ab2EdfF6F683Ba21`](https://elysium.kinetiq.xyz/address/0x4E0fd8E14403b573270B36e5ab2EdfF6F683Ba21),
+writes the HyperCore oracle price of HYPE into it, read on HyperEVM. Each answer carries the time it was written, and the
+pass and WeepholeReview take an answer only while it is fresher than 26 hours.
 
 ## WeepholeRegistry
 
@@ -34,8 +75,8 @@ attester, [`0x28b68c242f26d559893b49A9a3982cac3da19549`](https://robinhoodchain.
 
 ## Check them yourself
 
-- `node script/reproduce.mjs` in [weephole/contracts](https://github.com/weephole/contracts) rebuilds both contracts
-  from source and compares them with the chain.
+- `node script/reproduce.mjs` in [weephole/contracts](https://github.com/weephole/contracts) rebuilds every contract
+  from source and compares it with the chain it is on.
 - `npm run verify` in [weephole/verify](https://github.com/weephole/verify) checks their code, their roles, the pass
-  price against the feed, and the public API.
+  and Review prices against the feeds, the freshness of the HYPE/USD feed, and the public API.
 - [weephole/interfaces](https://github.com/weephole/interfaces) has the ABIs and addresses as JSON and TypeScript.

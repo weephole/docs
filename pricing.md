@@ -1,6 +1,7 @@
 # Pricing
 
-Scanning is free every day and needs no account. Weephole Pro is a pass paid once from your wallet.
+Scanning is free every day and needs no account. Weephole Pro is a pass paid once from your wallet. A Review is one
+payment for a full read of a project's contracts, repository and site, priced by the size of its code.
 
 ## Free
 
@@ -12,8 +13,9 @@ Scanning is free every day and needs no account. Weephole Pro is a pass paid onc
 
 ## Pro
 
-**$15 for 30 days**, paid in ETH on Robinhood Chain through the `WeepholePass` contract at the Chainlink ETH/USD rate of
-the moment. Each pass adds 30 days to your Pro time, after any time still running. There is no subscription.
+**$15 for 30 days**, paid in HYPE on Elysium through the `WeepholePass` contract there, at the HYPE/USD price of
+`WeepholeFeed` at the moment you pay. Each pass adds 30 days to your Pro time, after any time still running. There is
+no subscription. A pass bought earlier on Robinhood Chain, in ETH, keeps counting.
 
 | Included | Free | Pro |
 | :--- | :--- | :--- |
@@ -25,8 +27,34 @@ the moment. Each pass adds 30 days to your Pro time, after any time still runnin
 | A rescan when your code or site changes, with an alert | | Included |
 | Plain explanations in your owner reports | 1 a day | Included |
 
+## Reviews · Coming soon
+
+Token Review, Project Review and Protocol Review read a project's contracts, repository and site from start to finish
+on their own, and hand the team a report, a page to share and a record on Robinhood Chain. Each is one payment in HYPE
+on Elysium through the `WeepholeReview` contract, ordered by the project's verified owner from its owner report.
+
+| | Token Review | Project Review | Protocol Review |
+| :--- | :--- | :--- | :--- |
+| Price | **$49** | **$149** | **$399** |
+| Contracts in scope | 1 | Up to 5 | Up to 20 |
+| nSLOC of your own verified source | Up to 500 | Up to 2,000 | Up to 8,000 |
+| What it reads | The contract | Contracts, repository and site | Contracts, repository and site |
+| Reads after fixes | 1 within 14 days | 3 within 30 days | 10 within 60 days |
+| Pro included | | 30 days | 60 days |
+
+nSLOC counts the lines of your own verified source: comments, blank lines, standard libraries, tests, mocks, scripts
+and generated verifiers are left out. Every package includes a report with each finding, where it sits and a plain
+explanation, a review page to share with a README badge, and the result recorded on Robinhood Chain.
+[Reviews](reviews.md) explains what a review reads and what the buyer gets.
+
 ## Paying for a pass
 
-A pass costs `quote(1)` on the contract: the price in ETH at the feed's latest answer, rounded up to the next wei.
+A pass costs `quote(1)` on the contract: the price in HYPE at the feed's latest answer, rounded up to the next wei.
 `buy` takes the cost, sends it straight to the treasury, and returns anything sent above it in the same transaction.
 Anyone can read the price, a quote and an account's Pro time on chain (see [Contracts](contracts.md)).
+
+## Paying for a review
+
+A review costs `quote(packageId)` on `WeepholeReview`: the package's USD price in HYPE at the feed's latest answer,
+rounded up to the next wei. Your wallet sends that amount plus 1% under the order's id, and the contract sends the
+cost to the treasury and returns the rest in the same transaction. Each order is paid once.
