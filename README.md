@@ -1,8 +1,8 @@
 # Weephole docs
 
 [Weephole](https://weephole.run) reads a crypto project's repository, site, contracts and token, and gives it one
-Weephole score with the evidence behind every part. These pages explain how a read is made and how each number on a
-card is reached.
+Weephole score with the evidence behind every part. Weephole runs on Elysium, where Pro passes and Reviews are paid in
+HYPE. These pages explain how a read is made and how each number on a card is reached.
 
 | Page | Covers |
 | :--- | :--- |
@@ -13,11 +13,11 @@ card is reached.
 | [Reading a card](cards.md) | The public card, the owner report, held cards, badges and share images |
 | [Pricing](pricing.md) | Free scans, Weephole Pro and the Review packages |
 | [Reviews](reviews.md) · Coming soon | What a Token, Project or Protocol Review reads, how its scope is counted, and what the buyer gets |
-| [Contracts](contracts.md) | The registry and the first pass on Robinhood Chain, the pass, the Review contract and the HYPE/USD feed on Elysium, and how to check them |
+| [Contracts](contracts.md) | The pass, the Review contract and the HYPE/USD feed on Elysium, the registry and the first pass on Robinhood Chain, and how to check them |
 
 The app is at [weephole.run](https://weephole.run), the public API at `https://weephole.run/v1`
-([reference](https://github.com/weephole/api)), and the contracts on Robinhood Chain (chain ID 4663) and Elysium (chain
-ID 99901). Cards are scored with the rules of 28 November 2026; a score can change after a new read when the project
+([reference](https://github.com/weephole/api)), and the contracts on Elysium (chain ID 99901) and Robinhood Chain (chain
+ID 4663). Cards are scored with the rules of 28 November 2026; a score can change after a new read when the project
 changed, or when these rules did.
 
 ## License

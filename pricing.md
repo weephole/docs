@@ -30,7 +30,7 @@ no subscription. A pass bought earlier on Robinhood Chain, in ETH, keeps countin
 ## Reviews · Coming soon
 
 Token Review, Project Review and Protocol Review read a project's contracts, repository and site from start to finish
-on their own, and hand the team a report, a page to share and a record on Robinhood Chain. Each is one payment in HYPE
+on their own, and hand the team a report, a page to share and an onchain record. Each is one payment in HYPE
 on Elysium through the `WeepholeReview` contract, ordered by the project's verified owner from its owner report.
 
 | | Token Review | Project Review | Protocol Review |
@@ -44,7 +44,7 @@ on Elysium through the `WeepholeReview` contract, ordered by the project's verif
 
 nSLOC counts the lines of your own verified source: comments, blank lines, standard libraries, tests, mocks, scripts
 and generated verifiers are left out. Every package includes a report with each finding, where it sits and a plain
-explanation, a review page to share with a README badge, and the result recorded on Robinhood Chain.
+explanation, a review page to share with a README badge, and the result recorded onchain in `WeepholeRegistry`.
 [Reviews](reviews.md) explains what a review reads and what the buyer gets.
 
 ## Paying for a pass

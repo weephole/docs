@@ -1,7 +1,7 @@
 # Reviews · Coming soon
 
 A Review runs every check Weephole has on a project, from start to finish on its own, and writes it up for the team: a
-report with each finding, a page to share, a README badge and a record on Robinhood Chain. It is ordered by the
+report with each finding, a page to share, a README badge and an onchain record. It is ordered by the
 project's verified owner from the owner report, priced by the size of the code, and paid once in HYPE on Elysium.
 
 | | Token Review | Project Review | Protocol Review |
@@ -28,9 +28,10 @@ build the public card (see [How a scan works](scans.md)), run in full on the sco
 
 Before paying, the owner sees the scope of the review and the packages it fits:
 
-- **Contracts.** The contracts of the project's latest read, plus any the owner adds by address. A contract on a chain
-  other than Robinhood Chain takes its chain ID first, as in `8453:0x…`. A contract without verified source, or with no
-  code at that address, is listed apart with the reason.
+- **Contracts.** The contracts of the project's latest read, plus any the owner adds by address. An added contract
+  takes its chain ID first, as in `99901:0x…` on Elysium or `8453:0x…` on Base; an address without one is read on
+  Robinhood Chain. A contract without verified source, or with no code at that address, is listed apart with the
+  reason.
 - **nSLOC.** The lines of the project's own verified source. Comments and blank lines are left out, and so is every
   file in these groups, each listed with its reason:
 
@@ -78,8 +79,8 @@ the cost to the treasury and returns the rest in the same transaction. Weephole 
   [![Weephole Review](https://weephole.run/v1/badge/review/<id>.svg)](https://weephole.run/review/<id>)
   ```
 
-- **A record on Robinhood Chain.** The latest read is recorded in
-  [`WeepholeRegistry`](contracts.md#weepholeregistry), and the review page links its transaction.
+- **An onchain record.** The latest read is recorded in [`WeepholeRegistry`](contracts.md#weepholeregistry) on
+  Robinhood Chain, and the review page links its transaction.
 
 A published review is also readable as JSON at `GET /v1/reviews/<id>/public` (see the
 [API reference](https://github.com/weephole/api#reviews)).
