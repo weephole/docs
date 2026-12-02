@@ -1,25 +1,27 @@
 # Contracts
 
-Weephole runs on Elysium (chain ID 99901), which holds the Pro pass paid in HYPE, the contract that takes Review
-payments, and the HYPE/USD feed both read. Robinhood Chain (chain ID 4663), where Weephole launched, holds the registry
-of released scans and the first Pro pass, paid in ETH. Their sources, tests and a byte-for-byte rebuild of each
+Weephole runs on Elysium (chain ID 99901), which holds the registry of released scans, the Pro pass paid in HYPE, the
+contract that takes Review payments, and the HYPE/USD feed both read. Robinhood Chain (chain ID 4663), where Weephole
+launched, holds the first registry with its earlier records and the first Pro pass, paid in ETH. Their sources, tests and a byte-for-byte rebuild of each
 deployment are in [weephole/contracts](https://github.com/weephole/contracts).
 
 ## Elysium
 
 | Contract | Address | What it does |
 | :--- | :--- | :--- |
+| WeepholeRegistry | [`0x9c8c11d21C73aCB373AdbC57B7f8429b3b477f04`](https://elysium.kinetiq.xyz/address/0x9c8c11d21C73aCB373AdbC57B7f8429b3b477f04) | Records released scans of verified projects |
 | WeepholePass | [`0x23076B109fB4657B2023805ac77D3c09C2936526`](https://elysium.kinetiq.xyz/address/0x23076B109fB4657B2023805ac77D3c09C2936526) | Sells Weephole Pro in 30 day passes, priced in USD and paid in HYPE at the rate of WeepholeFeed |
 | WeepholeReview | [`0xb2B96dEEb0C406A9c4d2ac79841DC81FAf2914E3`](https://elysium.kinetiq.xyz/address/0xb2B96dEEb0C406A9c4d2ac79841DC81FAf2914E3) | Takes the payment of a Review order, priced in USD per package and paid in HYPE at the rate of WeepholeFeed |
 | WeepholeFeed | [`0xd67857cd2f52114820B7B49966032785320134e3`](https://elysium.kinetiq.xyz/address/0xd67857cd2f52114820B7B49966032785320134e3) | The HYPE/USD price the pass and WeepholeReview read |
 
 ## Robinhood Chain
 
-The earlier deployment. A pass bought there keeps counting.
+The earlier deployment. Its registry keeps the records written there before records moved to Elysium, and a pass
+bought there keeps counting.
 
 | Contract | Address | What it does |
 | :--- | :--- | :--- |
-| WeepholeRegistry | [`0xf316597654286C39dC880270360bBd20710c7976`](https://robinhoodchain.blockscout.com/address/0xf316597654286C39dC880270360bBd20710c7976) | Records released scans of verified projects |
+| WeepholeRegistry | [`0xf316597654286C39dC880270360bBd20710c7976`](https://robinhoodchain.blockscout.com/address/0xf316597654286C39dC880270360bBd20710c7976) | Holds the records of released scans written before records moved to Elysium |
 | WeepholePass | [`0xd67857cd2f52114820B7B49966032785320134e3`](https://robinhoodchain.blockscout.com/address/0xd67857cd2f52114820B7B49966032785320134e3) | Sells Weephole Pro in 30 day passes, priced in USD and paid in ETH at the Chainlink ETH/USD rate |
 
 Payments on both chains go to the same treasury, `0xFD55BEE222b01A1bf3De761973f730561a01730C`
@@ -65,14 +67,17 @@ pass and WeepholeReview take an answer only while it is fresher than 26 hours.
 
 ## WeepholeRegistry
 
-On Robinhood Chain. One record per released scan of a verified project. A record holds the Security score and the Repo history score (255
+On Elysium, and before it on Robinhood Chain, whose records stay as written. One record per released scan of a verified project. A record holds the Security score and the Repo history score (255
 when the project has no repository), the share of the project read in basis points, a hash of what was read (the commit,
 the site or the contract), the sha256 of the public card's canonical JSON, the scanner version, the scan time and the
 time it was written. The scores, hashes and times of a stored record are never rewritten, and each new record of a
 project comes from a later scan than the one before it.
 
 Read a record with `get(id)` or `latest(projectId)`, and the number of records with `count()`. Records are written by the
-attester, [`0x28b68c242f26d559893b49A9a3982cac3da19549`](https://robinhoodchain.blockscout.com/address/0x28b68c242f26d559893b49A9a3982cac3da19549).
+attester, `0x28b68c242f26d559893b49A9a3982cac3da19549`, the same address on both chains
+([Elysium](https://elysium.kinetiq.xyz/address/0x28b68c242f26d559893b49A9a3982cac3da19549),
+[Robinhood Chain](https://robinhoodchain.blockscout.com/address/0x28b68c242f26d559893b49A9a3982cac3da19549)). A card's
+record link opens the explorer of the chain its record is on.
 
 ## Check them yourself
 

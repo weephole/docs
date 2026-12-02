@@ -80,7 +80,7 @@ the cost to the treasury and returns the rest in the same transaction. Weephole 
   ```
 
 - **An onchain record.** The latest read is recorded in [`WeepholeRegistry`](contracts.md#weepholeregistry) on
-  Robinhood Chain, and the review page links its transaction.
+  Elysium, and the review page links its transaction.
 
 A published review is also readable as JSON at `GET /v1/reviews/<id>/public` (see the
 [API reference](https://github.com/weephole/api#reviews)).
