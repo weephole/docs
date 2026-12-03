@@ -20,7 +20,7 @@ no subscription. A pass bought earlier on Robinhood Chain, in ETH, keeps countin
 | Included | Free | Pro |
 | :--- | :--- | :--- |
 | New scans | 2 a day per address | More each day, counted per account |
-| Read a repository again within 6 hours | | 3 a day |
+| Scan a project again any time, with one of the day's scans | Yes | Yes |
 | Questions about a check | 3 a day | 40 a day |
 | Deeper checks of a project's site | | 3 a day |
 | Tokens on your watchlist | 3 | 50 |
