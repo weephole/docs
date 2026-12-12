@@ -4,8 +4,8 @@ Paste a GitHub repository or account, a website, a contract or token address, or
 Weephole links the repository, the site and the contracts it finds into one project and reads each part in turn, in a
 sealed sandbox, against files and responses only.
 
-Contracts and tokens are read on Elysium, Base, Ethereum, Arbitrum, BNB Chain, HyperEVM and Robinhood Chain. A contract
-address pasted on its own is looked for on Elysium first.
+Contracts and tokens are read on Robinhood Chain, Elysium, Base, Ethereum, Arbitrum, BNB Chain and HyperEVM. A contract
+address pasted on its own is looked for on Robinhood Chain first, then on Elysium.
 
 ## What is read
 
