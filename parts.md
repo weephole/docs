@@ -20,6 +20,10 @@ each worth:
 | Not shown | 20 |
 | Not found | 0 |
 
+A contract counts as working when the site's code or its API answers use it, or when it is read through another
+contract the site uses. An address the project names that turns out to be a wallet (it has sent a transaction or holds
+a balance) is listed as a wallet and leaves the number alone.
+
 The Reality score is their mean, then capped:
 
 | When | Reality stays at |
