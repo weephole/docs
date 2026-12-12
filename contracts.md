@@ -3,7 +3,7 @@
 Weephole runs on Robinhood Chain (chain ID 4663), which holds the registry of released scans, the Pro pass and the
 contract that takes Review payments, both paid in ETH, and the router for trades on a Pons launch curve. Elysium (chain
 ID 99901) holds a second registry, where a project whose contract lives on Elysium is recorded as well, the Pro pass
-and Review contract paid in HYPE, and the HYPE/USD feed both read. Their sources, tests and a byte-for-byte rebuild of
+and Review contract for paying in HYPE, the other direct way, and the HYPE/USD feed both read. Their sources, tests and a byte-for-byte rebuild of
 each deployment are in [weephole/contracts](https://github.com/weephole/contracts).
 
 ## Robinhood Chain

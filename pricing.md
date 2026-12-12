@@ -13,9 +13,10 @@ payment for a full read of a project's contracts, repository and site, priced by
 
 ## Pro
 
-**$15 for 30 days**, paid in HYPE on Elysium through the `WeepholePass` contract there, at the HYPE/USD price of
-`WeepholeFeed` at the moment you pay. Each pass adds 30 days to your Pro time, after any time still running. There is
-no subscription. A pass bought earlier on Robinhood Chain, in ETH, keeps counting.
+**$15 for 30 days**, paid in ETH on Robinhood Chain through the `WeepholePass` contract there, at the Chainlink ETH/USD
+price at the moment you pay. The other direct way is HYPE on Elysium, through the `WeepholePass` contract there at the
+HYPE/USD price of `WeepholeFeed`. Each pass adds 30 days to your Pro time, after any time still running, and a pass on
+either chain counts. There is no subscription.
 
 | Included | Free | Pro |
 | :--- | :--- | :--- |
@@ -30,8 +31,9 @@ no subscription. A pass bought earlier on Robinhood Chain, in ETH, keeps countin
 ## Reviews · Coming soon
 
 Token Review, Project Review and Protocol Review read a project's contracts, repository and site from start to finish
-on their own, and hand the team a report, a page to share and an onchain record. Each is one payment in HYPE
-on Elysium through the `WeepholeReview` contract, ordered by the project's verified owner from its owner report.
+on their own, and hand the team a report, a page to share and an onchain record. Each is one payment in ETH on
+Robinhood Chain through the `WeepholeReview` contract, or in HYPE through the one on Elysium, ordered by the project's
+verified owner from its owner report.
 
 | | Token Review | Project Review | Protocol Review |
 | :--- | :--- | :--- | :--- |
@@ -49,12 +51,13 @@ explanation, a review page to share with a README badge, and the result recorded
 
 ## Paying for a pass
 
-A pass costs `quote(1)` on the contract: the price in HYPE at the feed's latest answer, rounded up to the next wei.
+A pass costs `quote(1)` on the contract: the price in the chain's coin (ETH on Robinhood Chain, HYPE on Elysium) at
+the feed's latest answer, rounded up to the next wei.
 `buy` takes the cost, sends it straight to the treasury, and returns anything sent above it in the same transaction.
 Anyone can read the price, a quote and an account's Pro time on chain (see [Contracts](contracts.md)).
 
 ## Paying for a review
 
-A review costs `quote(packageId)` on `WeepholeReview`: the package's USD price in HYPE at the feed's latest answer,
-rounded up to the next wei. Your wallet sends that amount plus 1% under the order's id, and the contract sends the
+A review costs `quote(packageId)` on `WeepholeReview`: the package's USD price in the chain's coin (ETH on Robinhood
+Chain, HYPE on Elysium) at the feed's latest answer, rounded up to the next wei. Your wallet sends that amount plus 1% under the order's id, and the contract sends the
 cost to the treasury and returns the rest in the same transaction. Each order is paid once.

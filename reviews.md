@@ -2,7 +2,8 @@
 
 A Review runs every check Weephole has on a project, from start to finish on its own, and writes it up for the team: a
 report with each finding, a page to share, a README badge and an onchain record. It is ordered by the
-project's verified owner from the owner report, priced by the size of the code, and paid once in HYPE on Elysium.
+project's verified owner from the owner report, priced by the size of the code, and paid once in ETH on Robinhood
+Chain, or in HYPE on Elysium.
 
 | | Token Review | Project Review | Protocol Review |
 | :--- | :--- | :--- | :--- |
@@ -54,8 +55,9 @@ Before paying, the owner sees the scope of the review and the packages it fits:
 ## Paying
 
 The order has an id, and the owner pays it once from their wallet through
-[`WeepholeReview`](contracts.md#weepholereview) on Elysium. The cost is the package's USD price in HYPE at the
-HYPE/USD feed's latest answer, rounded up to the next wei. The wallet sends that amount plus 1%, and the contract sends
+[`WeepholeReview`](contracts.md#weepholereview) on Robinhood Chain, or through the one on Elysium. The cost is the
+package's USD price in the chain's coin at its feed's latest answer (Chainlink ETH/USD on Robinhood Chain, HYPE/USD on
+Elysium), rounded up to the next wei. The wallet sends that amount plus 1%, and the contract sends
 the cost to the treasury and returns the rest in the same transaction. Weephole reads the payment from the contract
 (`paymentOf`) and starts the read in the priority lane. Project Review adds 30 days of Pro and Protocol Review 60.
 
