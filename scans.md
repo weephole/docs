@@ -4,8 +4,12 @@ Paste a GitHub repository or account, a website, a contract or token address, or
 Weephole links the repository, the site and the contracts it finds into one project and reads each part in turn, in a
 sealed sandbox, against files and responses only.
 
-Contracts and tokens are read on Robinhood Chain, Elysium, Base, Ethereum, Arbitrum, BNB Chain and HyperEVM. A contract
-address pasted on its own is looked for on Robinhood Chain first, then on Elysium.
+Contracts and tokens are read on Robinhood Chain, Elysium, Base, Ethereum, Arbitrum, BNB Chain, HyperEVM and Solana. A
+contract address pasted on its own is looked for on Robinhood Chain first, then on Elysium, then on the other EVM chains.
+
+On Solana, paste a mint or a program. A mint is read for its mint and freeze authority, whether its metadata can still
+change, its holders and the top ten share, and the launch curve or pools found among its largest holders. A program is
+read for its loader, whether it can still be upgraded, its last deploy and its size.
 
 ## What is read
 
