@@ -40,7 +40,7 @@ Two more ways to get Pro, both on Robinhood Chain from the wallet you sign in wi
 | A rescan when your code or site changes, with an alert | | Included |
 | Plain explanations in your owner reports | 1 a day | Included |
 
-## Reviews · Coming soon
+## Reviews
 
 Token Review, Project Review and Protocol Review read a project's contracts, repository and site from start to finish
 on their own, and hand the team a report, a page to share and an onchain record. Each is one payment in ETH on

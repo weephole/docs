@@ -1,4 +1,4 @@
-# Reviews · Coming soon
+# Reviews
 
 A Review runs every check Weephole has on a project, from start to finish on its own, and writes it up for the team: a
 report with each finding, a page to share, a README badge and an onchain record. It is ordered by the
@@ -59,7 +59,8 @@ The order has an id, and the owner pays it once from their wallet through
 package's USD price in the chain's coin at its feed's latest answer (Chainlink ETH/USD on Robinhood Chain, HYPE/USD on
 Elysium), rounded up to the next wei. The wallet sends that amount plus 1%, and the contract sends
 the cost to the treasury and returns the rest in the same transaction. Weephole reads the payment from the contract
-(`paymentOf`) and starts the read in the priority lane. Project Review adds 30 days of Pro and Protocol Review 60.
+(`paymentOf`) and starts the read in the priority lane. Project Review adds 30 days of Pro and Protocol Review 60. Pro
+sits on a wallet, so these two are ordered by an owner signed in with their wallet.
 
 ## What the buyer gets
 
@@ -81,8 +82,8 @@ the cost to the treasury and returns the rest in the same transaction. Weephole 
   [![Weephole Review](https://weephole.run/v1/badge/review/<id>.svg)](https://weephole.run/review/<id>)
   ```
 
-- **An onchain record.** The latest read is recorded in [`WeepholeRegistry`](contracts.md#weepholeregistry) on
-  Elysium, and the review page links its transaction.
+- **An onchain record.** The latest read is recorded in [`WeepholeRegistry`](contracts.md#weepholeregistry) on Robinhood
+  Chain, and on Elysium as well for a project whose contract lives there. The review page links its transaction.
 
 A published review is also readable as JSON at `GET /v1/reviews/<id>/public` (see the
 [API reference](https://github.com/weephole/api#reviews)).

@@ -12,7 +12,7 @@ projects are recorded. These pages explain how a read is made and how each numbe
 | [The other parts](parts.md) | Reality, Repo history, Builder check, Holders and Site health |
 | [Reading a card](cards.md) | The public card, the owner report, held cards, badges and share images |
 | [Pricing](pricing.md) | Free scans, Weephole Pro and the Review packages |
-| [Reviews](reviews.md) · Coming soon | What a Token, Project or Protocol Review reads, how its scope is counted, and what the buyer gets |
+| [Reviews](reviews.md) | What a Token, Project or Protocol Review reads, how its scope is counted, and what the buyer gets |
 | [Contracts](contracts.md) | The registry, the pass, the Review contract and the router on Robinhood Chain, the registry, pass, Review contract and HYPE/USD feed on Elysium, and how to check them |
 
 The app is at [weephole.run](https://weephole.run), the public API at `https://weephole.run/v1`
