@@ -24,6 +24,8 @@ Two more ways to get Pro, both on Robinhood Chain from the wallet you sign in wi
   `0x000000000000000000000000000000000000dEaD`, then count the transaction on the pricing page. $12 of the coin, valued
   at its price in the block of the burn, adds 30 days of Pro after any time still running, and a larger burn adds more
   days in proportion. Each transaction counts once.
+- **Burn the Weephole coin for scans.** The same burn, $1 of the coin, adds a stored scan to your account, used once
+  the day's free scans are spent. A larger burn adds one scan for each dollar.
 - **Launch offer: 3 months of Pro for $9.** Paid once in ETH, straight to the treasury
   (`0xFD55BEE222b01A1bf3De761973f730561a01730C`), valued at the Chainlink ETH/USD price in the block of the payment.
   All of it buys the Weephole coin back and burns it. One offer per wallet.
