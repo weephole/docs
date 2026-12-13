@@ -13,7 +13,8 @@ Every project read on Weephole gets a public card at `https://weephole.run/card/
 | Green and red flags | The strongest facts each way: practices verified, a long record, holder concentration, a missing policy |
 | Open findings | Confirmed findings by severity, and their kinds |
 | Coverage | How much of the project was read, in words: files, pages and contracts |
-| Contracts | How many were read, how many have verified source, who controls them, and what a sell on a fork returned |
+| Contracts | How many were read, how many have verified source, who controls them, what a sell on a fork returned, and each owner power proven on that fork |
+| Phishing flags | How many public wallet blocklists list the site, and how many items the verified owner has to settle before launch. The owner report names each list and the entry, with where to ask for a removal, and gives a contract registry post for the project's own verified contracts |
 | How this was read | Every step of the scan, kept with the card |
 | Scan date | When the read finished; the card links to its share image and, for a verified project, its badge |
 
