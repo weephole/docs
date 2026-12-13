@@ -18,6 +18,16 @@ price at the moment you pay. The other direct way is HYPE on Elysium, through th
 HYPE/USD price of `WeepholeFeed`. Each pass adds 30 days to your Pro time, after any time still running, and a pass on
 either chain counts. There is no subscription.
 
+Two more ways to get Pro, both on Robinhood Chain from the wallet you sign in with:
+
+- **Burn the Weephole coin.** Send the coin (`0x4Df08Df18531F469D1fE06F83B94F3cd0b1f69fE`) to the burn address
+  `0x000000000000000000000000000000000000dEaD`, then count the transaction on the pricing page. $12 of the coin, valued
+  at its price in the block of the burn, adds 30 days of Pro after any time still running, and a larger burn adds more
+  days in proportion. Each transaction counts once.
+- **Launch offer: 3 months of Pro for $9.** Paid once in ETH, straight to the treasury
+  (`0xFD55BEE222b01A1bf3De761973f730561a01730C`), valued at the Chainlink ETH/USD price in the block of the payment.
+  All of it buys the Weephole coin back and burns it. One offer per wallet.
+
 | Included | Free | Pro |
 | :--- | :--- | :--- |
 | New scans | 2 a day per address | More each day, counted per account |
