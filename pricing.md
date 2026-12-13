@@ -30,6 +30,9 @@ Two more ways to get Pro, both on Robinhood Chain from the wallet you sign in wi
   (`0xFD55BEE222b01A1bf3De761973f730561a01730C`), valued at the Chainlink ETH/USD price in the block of the payment.
   All of it buys the Weephole coin back and burns it. One offer per wallet.
 
+Two thirds of every Pro pass and every Review buy the Weephole coin back and send it to the burn address too. Every
+buyback and every burn by holders is listed with its transaction at [weephole.run/burned](https://weephole.run/burned).
+
 | Included | Free | Pro |
 | :--- | :--- | :--- |
 | New scans | 2 a day per address | More each day, counted per account |
