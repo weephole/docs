@@ -29,6 +29,14 @@ Security shows half of the free check's number and reads FREE CHECK, so a free c
 Weephole score is computed with 45. Once a read a Pro account asked for has finished, Security counts in full on every
 read of that project or token after it. The card and the token page show the free check's number beside the half.
 
+## A token and its project
+
+A token that belongs to a project shows the project's score. On the token page, in the checks list and in the bots'
+answers, the token reads the same number and word as the project's card, and follows the card each time the project is
+read again. A token belongs to a project when the project's own site or code names its contract, or when the project
+was read with it. A site that only the token's listing names does not count. When the token's own read found an open
+critical or high finding that holds it lower, the token keeps its own number.
+
 ## Words
 
 | Word | Score |
