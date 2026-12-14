@@ -78,8 +78,9 @@ under it.
 
 ## Holders
 
-A token starts at 100 and loses points for what its holdings show. Pools, burn addresses and launch curves are left out
-of the holder shares.
+A token starts at 100 and loses points for what its holdings show. Pools, burn addresses, launch curves and the wallets
+exchanges publish for their reserves are left out of the holder shares: what an exchange wallet holds is its users' coins
+in custody, not one holder's stake.
 
 | What the read shows | Points |
 | :--- | ---: |
@@ -93,11 +94,17 @@ of the holder shares.
 | Wallets that bought in the first blocks still hold over 5% | 15 |
 
 The last two come from the deeper holder read, and count only when it read them. A token on its launch curve counts as
-locked liquidity.
+locked liquidity. When the wallets of two exchanges are read sending the token out to their users, it trades on their
+books and unlocked liquidity takes nothing. A wallet that only received the token proves nothing, since anyone can send a
+coin to an exchange's wallet.
 
 SPREAD starts at 70, CONCENTRATED at 35, and CONTROLLED sits under it. A token with fewer than 50 holders, or traded for
 under 7 days, reads NEW and stays at 60 or less. With fewer than 100 holders, when the full count is known, the
 Weephole score stays at 60 or less.
+
+On Solana no endpoint we read lists every holder, so the count stays unknown. There a token that two exchanges are read
+paying out to their users counts as widely held, and its age comes from the first transaction of its metadata account.
+When that account has more transactions than one read returns, the oldest one read is the age the token has at least.
 
 ## Site health
 
