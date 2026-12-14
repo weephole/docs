@@ -18,7 +18,7 @@ price at the moment you pay. The other direct way is HYPE on Elysium, through th
 HYPE/USD price of `WeepholeFeed`. Each pass adds 30 days to your Pro time, after any time still running, and a pass on
 either chain counts. There is no subscription.
 
-Two more ways to get Pro, both on Robinhood Chain from the wallet you sign in with:
+More ways to get Pro, on Robinhood Chain from the wallet you sign in with unless noted:
 
 - **Burn the Weephole coin.** Send the coin (`0x4Df08Df18531F469D1fE06F83B94F3cd0b1f69fE`) to the burn address
   `0x000000000000000000000000000000000000dEaD`, then count the transaction on the pricing page. $12 of the coin, valued
@@ -29,6 +29,10 @@ Two more ways to get Pro, both on Robinhood Chain from the wallet you sign in wi
 - **Launch offer: 3 months of Pro for $9.** Paid once in ETH, straight to the treasury
   (`0xFD55BEE222b01A1bf3De761973f730561a01730C`), valued at the Chainlink ETH/USD price in the block of the payment.
   All of it buys the Weephole coin back and burns it. One offer per wallet.
+- **Launch offer on Solana: 3 months of Pro for $9.** Paid once in USDC or SOL from any Solana wallet, straight to the
+  Solana treasury (`2jzqaB7f4uB8GAkYKYWxLM3sJdvWMazppowA9eMZZQsX`). 9 USDC, or SOL at the Chainlink SOL/USD price when
+  the payment is counted. Pro goes to the wallet you sign in with on Weephole. All of it buys the Weephole coin back and
+  burns it. One launch offer per wallet, in ETH or on Solana.
 
 Two thirds of every Pro pass and every Review buy the Weephole coin back and send it to the burn address too. Every
 buyback and every burn by holders is listed with its transaction at [weephole.run/burned](https://weephole.run/burned).
