@@ -26,6 +26,13 @@ A verified owner opens the owner report: every finding at its file and line or i
 the address it controls and its balance, why it matters, and the steps that close it. Findings fixed since the last scan
 are listed apart. From the report the owner runs another scan.
 
+- **Package alarm.** Every read of the repository keeps the package versions its npm and Rust lockfiles pin. When a
+  malicious release of one of them is published, the report shows it with the advisory and the steps to take.
+- **Release lock.** With Pro, the owner registers the release the site serves. Every 5 minutes Weephole reads the start
+  page again and compares the scripts it loads, the content of the site's own scripts, the hosts scripts come from and
+  the domain's name servers. A change shows in the report as soon as it is seen. The public card says whether the site
+  still matches the registered release, and says it no longer does once the change is seen on two checks in a row.
+
 ## Held cards
 
 When a scan finds a live key, the card is held for its owner: for 72 hours it shows IN REVIEW and no score, while the

@@ -45,6 +45,8 @@ buyback and every burn by holders is listed with its transaction at [weephole.ru
 | Deeper checks of a project's site | | 3 a day |
 | Tokens on your watchlist | 3 | 50 |
 | A rescan when your code or site changes, with an alert | | Included |
+| Package alarm in your owner report | Yes | Yes |
+| Release lock on your site | | Included |
 | Plain explanations in your owner reports | 1 a day | Included |
 
 ## Reviews
