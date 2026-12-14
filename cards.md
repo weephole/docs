@@ -41,11 +41,11 @@ the score is shown, and the kind of that finding stays off the public card while
 
 ## Around the card
 
-- **Ask this check.** Questions about one check, answered only from what that check read, each with its source.
+- **Ask this check (Coming soon).** Questions about one check, answered only from what that check read, each with its source.
 - **Deeper check.** A second, longer read of the product in two passes, on its own page, with Pro.
 - **Votes.** Signed-in readers can agree or disagree with the latest read.
 - **Team reply.** The verified owner can post one short public reply under the card.
-- **Watchlist.** A signed-in reader can watch tokens. Each one is read again every hour and checked in full every six
+- **Watchlist (Coming soon).** A signed-in reader can watch tokens. Each one is read again every hour and checked in full every six
   hours, and a message goes out when a fact changes: holder shares, the owner, a proxy upgrade, a tax or a trading
   control.
 

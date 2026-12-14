@@ -9,7 +9,6 @@ payment for a full read of a project's contracts, repository and site, priced by
 - Every public card and score, of every project. Opening a card costs nothing, and a project read in the last few
   hours answers from that read without spending a scan.
 - Your owner report, once you prove a project is yours, with 1 plain explanation a day.
-- 3 questions a day about a check, and 3 tokens on your watchlist.
 
 ## Pro
 
@@ -17,6 +16,10 @@ payment for a full read of a project's contracts, repository and site, priced by
 price at the moment you pay. The other direct way is HYPE on Elysium, through the `WeepholePass` contract there at the
 HYPE/USD price of `WeepholeFeed`. Each pass adds 30 days to your Pro time, after any time still running, and a pass on
 either chain counts. There is no subscription.
+
+The same pass, and a Review, can also be paid from Base, Ethereum, Arbitrum, Optimism, BNB Chain, HyperEVM, Polygon or
+Solana. Relay carries the payment to Robinhood Chain and calls the same contract there, with Relay's fee shown before
+you sign. Pro goes to the wallet you sign in with on Weephole.
 
 More ways to get Pro, on Robinhood Chain from the wallet you sign in with unless noted:
 
@@ -41,10 +44,10 @@ buyback and every burn by holders is listed with its transaction at [weephole.ru
 | :--- | :--- | :--- |
 | New scans | 2 a day per address | More each day, counted per account |
 | Scan a project again any time, with one of the day's scans | Yes | Yes |
-| Questions about a check | 3 a day | 40 a day |
+| Questions about a check | Coming soon | Coming soon |
 | Deeper checks of a project's site | | 3 a day |
-| Tokens on your watchlist | 3 | 50 |
-| A rescan when your code or site changes, with an alert | | Included |
+| Tokens on your watchlist | Coming soon | Coming soon |
+| A rescan when your code or site changes, with an alert | Coming soon | Coming soon |
 | Package alarm in your owner report | Yes | Yes |
 | Release lock on your site | | Included |
 | Plain explanations in your owner reports | 1 a day | Included |
